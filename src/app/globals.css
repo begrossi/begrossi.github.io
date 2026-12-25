@@ -1,53 +1,71 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap");
 @import "tailwindcss";
 
+/* Cool paper and green-black ink, from settlement records and banknotes. */
 :root {
-  --paper: #faf9f7;
-  --fg: #1a1814;
-  --fg-2: #444;
-  --fg-3: #888;
-  --accent: #1a3a5c;
-  --accent-light: #e8eef5;
-  --bg-2: #f3f1ee;
-  --bg-3: #eae8e4;
-  --line: #e0ddd8;
-  --green: #22c55e;
+  --paper: #f5f8f6;
+  --raised: #eaf0ec;
+  --fg: #10201a;
+  --fg-2: #42534b;
+  --fg-3: #5c6c64;
+  --accent: #0b6b4a;
+  --line: color-mix(in srgb, var(--fg) 12%, transparent);
 }
 
 [data-theme="dark"] {
-  --paper: #111110;
-  --fg: #e8e6e1;
-  --fg-2: #aaa;
-  --fg-3: #666;
-  --accent: #6b9ec4;
-  --accent-light: #1a2a3a;
-  --bg-2: #1a1917;
-  --bg-3: #222120;
-  --line: #2a2926;
+  --paper: #0d1311;
+  --raised: #18211e;
+  --fg: #e6eeea;
+  --fg-2: #a6b4ad;
+  --fg-3: #84938c;
+  --accent: #62c79b;
 }
 
-* {
-  box-sizing: border-box;
+@theme inline {
+  --color-paper: var(--paper);
+  --color-raised: var(--raised);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --font-sans: var(--font-plex-sans), sans-serif;
+  --font-mono: var(--font-plex-mono), monospace;
+  --font-wordmark: var(--font-instrument-serif), serif;
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 body {
   background: var(--paper);
   color: var(--fg);
-  font-family: "Inter", sans-serif;
-  font-weight: 400;
+  font-family: var(--font-sans);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
-.font-serif-italic {
-  font-family: "Instrument Serif", serif;
-  font-style: italic;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-.font-mono {
-  font-family: "JetBrains Mono", monospace;
+@utility wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition-duration: 0s !important;
+  }
 }

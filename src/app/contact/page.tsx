@@ -1,31 +1,29 @@
 import type { Metadata } from "next";
+import Icon from "@/components/Icon";
 import PageHeader from "@/components/PageHeader";
+import { linkedIn } from "@/data/nav";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Speaking requests, advisory opportunities, media inquiries, and partnerships.",
+  description: "Speaking requests, advisory, media inquiries and partnerships.",
 };
 
 const inquiries = [
   {
-    type: "Speaking Requests",
-    desc: "Keynotes, panels, executive briefings, regulatory forums, corporate events. Available internationally.",
-    icon: "◈",
+    type: "Speaking",
+    desc: "Keynotes, panels, executive briefings, regulatory forums and corporate events. Available internationally.",
   },
   {
-    type: "Advisory Opportunities",
-    desc: "Board advisory, technical advisory for fintech and financial institutions navigating Digital Assets, AI, or Quantum Computing.",
-    icon: "◎",
+    type: "Advisory",
+    desc: "Board and technical advisory for fintechs and financial institutions working on digital assets, AI or quantum computing.",
   },
   {
-    type: "Media Inquiries",
-    desc: "Comments, features, podcast appearances, and expert quotes for publications covering financial technology.",
-    icon: "⬡",
+    type: "Media",
+    desc: "Comments, features, podcast appearances and expert quotes for publications covering financial technology.",
   },
   {
     type: "Partnerships",
-    desc: "Research collaboration, institutional partnerships, and joint initiatives related to emerging financial technology.",
-    icon: "◐",
+    desc: "Research collaboration, institutional partnerships and joint initiatives in emerging financial technology.",
   },
 ];
 
@@ -33,43 +31,29 @@ export default function Contact() {
   return (
     <>
       <PageHeader
-        tag="Contact"
-        title={<>Let&rsquo;s work<br /><em className="font-serif-italic font-normal">together</em>.</>}
-        subtitle="All contact via LinkedIn. Select your inquiry type below."
+        title="Message me on LinkedIn"
+        subtitle="Include a short description of the opportunity and your timeline."
       />
 
-      <div className="max-w-5xl mx-auto px-6 pb-24">
-        {/* Inquiry types */}
-        <div className="grid sm:grid-cols-2 gap-px border mb-16" style={{ borderColor: "var(--line)" }}>
-          {inquiries.map(({ type, desc, icon }) => (
-            <div key={type} className="p-6 border-b sm:border-r [&:nth-child(2n)]:border-r-0 last:border-b-0" style={{ borderColor: "var(--line)" }}>
-              <div className="text-xl mb-3" style={{ color: "var(--accent)" }}>{icon}</div>
-              <h3 className="font-medium mb-2" style={{ color: "var(--fg)" }}>{type}</h3>
-              <p className="text-sm leading-relaxed" style={{ color: "var(--fg-2)" }}>{desc}</p>
+      <div className="wrap pb-24 md:pb-32">
+        <a
+          href={linkedIn}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex h-11 items-center gap-2 rounded-lg bg-fg px-5 text-sm font-medium text-paper transition-opacity hover:opacity-85"
+        >
+          Open LinkedIn
+          <Icon name="arrow-up-right" />
+        </a>
+
+        <dl className="mt-16 border-t border-line">
+          {inquiries.map(({ type, desc }) => (
+            <div key={type} className="grid gap-x-8 gap-y-1 border-b border-line py-6 md:grid-cols-[240px_1fr]">
+              <dt className="font-medium leading-7">{type}</dt>
+              <dd className="max-w-[60ch] leading-7 text-fg-2">{desc}</dd>
             </div>
           ))}
-        </div>
-
-        {/* Direct contact */}
-        <div>
-          <div className="font-mono text-xs mb-3" style={{ color: "var(--fg-3)" }}>LinkedIn</div>
-          <a
-            href="https://linkedin.com/in/bruno-grossi"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-lg font-light hover:text-[var(--accent)] transition-colors flex items-center gap-2"
-            style={{ color: "var(--fg)" }}
-          >
-            linkedin.com/in/bruno-grossi <span style={{ color: "var(--accent)" }}>↗</span>
-          </a>
-        </div>
-
-        {/* Note */}
-        <div className="mt-12 border-l-2 pl-6" style={{ borderColor: "var(--line)" }}>
-          <p className="text-sm" style={{ color: "var(--fg-3)" }}>
-            All inquiries via LinkedIn — speaking requests, advisory, media, and partnerships. Include a brief description of the opportunity and timeline.
-          </p>
-        </div>
+        </dl>
       </div>
     </>
   );

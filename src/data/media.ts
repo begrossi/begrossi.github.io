@@ -21,6 +21,13 @@ export const mediaItems: MediaItem[] = [
     url: "https://beincrypto.com/central-banks-private-sector-digital-money-latam/",
     type: "Feature",
   },
+  {
+    date: "2026 · Mar",
+    publication: "NeoFeed",
+    topic: "Inter Science: hub de tecnologias emergentes e pesquisa aplicada",
+    url: "https://neofeed.com.br/negocios/inter-leva-o-banco-para-o-laboratorio-e-abre-hub-para-tecnologias-emergentes",
+    type: "Feature",
+  },
 
   // DREX × Chainlink — cross-border Brazil–Hong Kong experiment (Nov 2025)
   {
@@ -74,13 +81,6 @@ export const mediaItems: MediaItem[] = [
     publication: "UFMG DCC",
     topic: "Inter e DCC/UFMG anunciam parceria para impulsionar inovação com projetos de computação quântica",
     url: "https://dcc.ufmg.br/inter-e-dcc-ufmg-anunciam-parceria-para-impulsionar-inovacao-com-projetos-de-computacao-quantica",
-    type: "Feature",
-  },
-  {
-    date: "2025 · Mar",
-    publication: "NeoFeed",
-    topic: "Inter Science: hub de tecnologias emergentes e pesquisa aplicada",
-    url: "https://neofeed.com.br/negocios/inter-leva-o-banco-para-o-laboratorio-e-abre-hub-para-tecnologias-emergentes",
     type: "Feature",
   },
   {

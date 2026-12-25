@@ -1,50 +1,15 @@
 import type { Article } from "@/data/articles";
+import { formatDate } from "@/data/date";
+import RecordRow from "./RecordRow";
 
 export default function ArticleRow({ article }: { article: Article }) {
   return (
-    <a
+    <RecordRow
       href={article.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group flex items-center gap-4 py-4 border-b transition-colors hover:bg-[var(--bg-2)] -mx-4 px-4 rounded-sm"
-      style={{ borderColor: "var(--line)" }}
-    >
-      {/* Thumbnail placeholder */}
-      <div
-        className="w-14 h-14 shrink-0 rounded-sm flex items-center justify-center font-mono text-xs font-medium"
-        style={{ backgroundColor: "var(--accent-light)", color: "var(--accent)" }}
-      >
-        {article.category.slice(0, 2).toUpperCase()}
-      </div>
-
-      {/* Num */}
-      <span className="font-mono text-sm w-6 shrink-0" style={{ color: "var(--fg-3)" }}>
-        {article.num}
-      </span>
-
-      {/* Title + summary */}
-      <div className="flex-1 min-w-0">
-        <span className="text-sm font-medium leading-snug group-hover:underline underline-offset-2 block" style={{ color: "var(--fg)" }}>
-          {article.title}
-        </span>
-        {article.summary && (
-          <span className="text-xs leading-snug mt-0.5 hidden sm:block line-clamp-1" style={{ color: "var(--fg-3)" }}>
-            {article.summary}
-          </span>
-        )}
-      </div>
-
-      {/* Meta */}
-      <span className="font-mono text-xs shrink-0 hidden sm:block text-right" style={{ color: "var(--fg-3)" }}>
-        {article.venue}
-        <br />
-        {article.date}
-      </span>
-
-      {/* Arrow */}
-      <span className="text-base shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style={{ color: "var(--accent)" }}>
-        ↗
-      </span>
-    </a>
+      date={formatDate(article.date)}
+      title={article.title}
+      detail={article.summary}
+      meta={article.venue}
+    />
   );
 }

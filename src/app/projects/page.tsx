@@ -1,64 +1,52 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
+import TextLink from "@/components/TextLink";
 import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Selected projects that demonstrate the intersection of emerging technology and regulated financial infrastructure.",
+  description: "Selected projects in digital assets, tokenization and post-quantum security inside a regulated bank.",
 };
 
 export default function Projects() {
   return (
     <>
       <PageHeader
-        tag="Projects"
-        title={<>Not everything.<br /><em className="font-serif-italic font-normal">The ones that matter.</em></>}
-        subtitle="Selected projects that went from concept to production inside regulated institutions. Each one required navigating technology, compliance, and organizational inertia simultaneously."
+        title="Three projects, from problem to outcome"
+        subtitle="Selected work inside a regulated institution. Each one had to get through technology, compliance and organizational inertia at the same time."
       />
 
-      <div className="max-w-5xl mx-auto px-6 pb-24 space-y-0">
-        {projects.map((project, i) => (
-          <div key={i} className="py-12 border-b" style={{ borderColor: "var(--line)" }}>
-            <div className="flex flex-col sm:flex-row sm:items-start gap-8">
-              {/* Number */}
-              <div className="font-mono text-4xl font-light shrink-0 w-12" style={{ color: "var(--bg-3)" }}>
-                {String(i + 1).padStart(2, "0")}
+      <div className="wrap pb-24 md:pb-32">
+        {projects.map((project) => (
+          <section key={project.title} className="border-t border-line py-12 md:py-16">
+            <h2 className="text-2xl font-medium leading-8">{project.title}</h2>
+            <p className="mt-1 text-sm leading-5 text-fg-3">{project.category}</p>
+
+            {/* The settlement line: open at the problem, settled at the outcome */}
+            <div className="relative mt-10 grid gap-8 md:grid-cols-3 md:pt-8">
+              <div aria-hidden="true" className="absolute top-0 left-0 hidden w-2/3 items-center pr-1 md:flex">
+                <span className="h-2 w-2 shrink-0 rounded-full border border-accent" />
+                <span className="h-px flex-1 bg-accent" />
+                <span className="-mr-3 h-2 w-2 shrink-0 rounded-full bg-accent" />
               </div>
-
-              <div className="flex-1">
-                {/* Header */}
-                <div className="flex flex-wrap items-center gap-3 mb-4">
-                  <h2 className="text-xl font-medium" style={{ color: "var(--fg)" }}>{project.title}</h2>
-                  <span className="font-mono text-xs px-2 py-0.5 rounded" style={{ backgroundColor: "var(--accent-light)", color: "var(--accent)" }}>
-                    {project.category}
-                  </span>
+              {[
+                { label: "Problem", text: project.challenge },
+                { label: "Approach", text: project.solution },
+                { label: "Outcome", text: project.impact },
+              ].map(({ label, text }) => (
+                <div key={label}>
+                  <h3 className="text-sm font-medium leading-5">{label}</h3>
+                  <p className="mt-2 leading-7 text-fg-2">{text}</p>
                 </div>
-
-                {/* Challenge / Solution / Impact */}
-                <div className="grid md:grid-cols-3 gap-6">
-                  {[
-                    { label: "Challenge", text: project.challenge },
-                    { label: "Solution", text: project.solution },
-                    { label: "Impact", text: project.impact },
-                  ].map(({ label, text }) => (
-                    <div key={label}>
-                      <div className="font-mono text-xs mb-2" style={{ color: "var(--fg-3)" }}>{label}</div>
-                      <p className="text-sm leading-relaxed" style={{ color: "var(--fg-2)" }}>{text}</p>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2 mt-6">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="font-mono text-[10px] px-2 py-0.5 border rounded-sm" style={{ borderColor: "var(--line)", color: "var(--fg-3)" }}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              ))}
             </div>
-          </div>
+
+            {project.source && (
+              <div className="mt-8">
+                <TextLink href={project.source.href}>{project.source.label}</TextLink>
+              </div>
+            )}
+          </section>
         ))}
       </div>
     </>

@@ -1,19 +1,30 @@
-import Link from "next/link";
+import { linkedIn } from "@/data/nav";
+import Icon from "./Icon";
+
+const links = [
+  { href: linkedIn, label: "LinkedIn" },
+  { href: "https://github.com/begrossi", label: "GitHub" },
+];
 
 export default function Footer() {
   return (
-    <footer className="border-t mt-auto" style={{ borderColor: "var(--line)" }}>
-      <div className="max-w-5xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono" style={{ color: "var(--fg-3)" }}>
-        <span>brunogrossi.com</span>
-        <div className="flex items-center gap-4">
-          <a href="https://linkedin.com/in/bruno-grossi" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent)] transition-colors">
-            LinkedIn ↗
-          </a>
-          <a href="https://github.com/begrossi" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent)] transition-colors">
-            GitHub ↗
-          </a>
+    <footer className="border-t border-line">
+      <div className="wrap flex flex-wrap items-center justify-between gap-4 py-8 text-sm text-fg-3">
+        <span>© {new Date().getFullYear()} Bruno Grossi</span>
+        <div className="flex items-center gap-6">
+          {links.map(({ href, label }) => (
+            <a
+              key={href}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 transition-colors hover:text-accent"
+            >
+              {label}
+              <Icon name="arrow-up-right" />
+            </a>
+          ))}
         </div>
-        <span>© {new Date().getFullYear()}</span>
       </div>
     </footer>
   );

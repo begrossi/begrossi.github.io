@@ -1,74 +1,48 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
-import { insights, type InsightCategory } from "@/data/insights";
+import { formatDate } from "@/data/date";
+import { insights } from "@/data/insights";
 
 export const metadata: Metadata = {
   title: "Insights",
-  description: "A permanent repository of ideas on DREX, CBDCs, Stablecoins, Tokenization, AI, and Quantum Computing.",
-};
-
-const categories: InsightCategory[] = ["DREX", "CBDCs", "Stablecoins", "Tokenization", "AI", "Quantum"];
-
-const categoryColor: Record<InsightCategory, string> = {
-  DREX: "#1a3a5c",
-  CBDCs: "#2d5a3d",
-  Stablecoins: "#5c3a1a",
-  Tokenization: "#3a1a5c",
-  AI: "#5c1a3a",
-  Quantum: "#1a5c4a",
+  description: "Short positions on DREX, CBDCs, stablecoins, tokenization, AI and quantum computing.",
 };
 
 export default function Insights() {
   return (
     <>
       <PageHeader
-        tag="Insights"
-        title={<>Ideas that<br /><em className="font-serif-italic font-normal">compound</em>.</>}
-        subtitle="A permanent repository of thinking on the technologies reshaping financial infrastructure. Updated continuously. No hype cycle required."
+        title="Short positions on digital money, AI and quantum"
+        subtitle="One argument per entry, on the technologies changing financial infrastructure."
       />
 
-      {/* Category index */}
-      <div className="max-w-5xl mx-auto px-6 mb-12">
-        <div className="flex flex-wrap gap-2">
-          {categories.map((cat) => (
-            <span
-              key={cat}
-              className="font-mono text-xs px-3 py-1 rounded-sm border"
-              style={{ borderColor: "var(--line)", color: "var(--fg-2)" }}
+      <div className="wrap pb-24 md:pb-32">
+        <nav aria-label="Topics" className="mb-10 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          {insights.map(({ category }) => (
+            <a key={category} href={`#${category}`} className="text-accent underline-offset-4 hover:underline">
+              {category}
+            </a>
+          ))}
+        </nav>
+
+        <div className="border-t border-line">
+          {insights.map(({ category, date, title, body }) => (
+            <article
+              key={title}
+              id={category}
+              className="grid gap-x-8 gap-y-3 border-b border-line py-10 md:grid-cols-[240px_1fr]"
             >
-              {cat}
-            </span>
+              <div className="flex gap-4 md:block">
+                <div className="text-sm leading-7 text-fg-2">{category}</div>
+                <div className="font-mono text-xs leading-7 text-fg-3 md:leading-5">{formatDate(date)}</div>
+              </div>
+              <div>
+                <h2 className="max-w-[44ch] text-xl font-medium leading-7 text-balance">{title}</h2>
+                <p className="mt-3 max-w-[64ch] leading-7 text-fg-2">{body}</p>
+              </div>
+            </article>
           ))}
         </div>
-      </div>
-
-      <div className="max-w-5xl mx-auto px-6 pb-24 space-y-0">
-        {insights.map((insight, i) => (
-          <article key={i} className="py-10 border-b" style={{ borderColor: "var(--line)" }}>
-            <div className="flex flex-wrap items-center gap-3 mb-4">
-              <span
-                className="font-mono text-[10px] px-2 py-0.5 rounded"
-                style={{ backgroundColor: categoryColor[insight.category] + "18", color: categoryColor[insight.category] }}
-              >
-                {insight.category}
-              </span>
-              <span className="font-mono text-xs" style={{ color: "var(--fg-3)" }}>{insight.date}</span>
-            </div>
-            <h2 className="text-xl font-medium mb-4 leading-snug" style={{ color: "var(--fg)" }}>
-              {insight.title}
-            </h2>
-            <p className="text-sm leading-relaxed max-w-3xl mb-4" style={{ color: "var(--fg-2)" }}>
-              {insight.body}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {insight.tags.map((tag) => (
-                <span key={tag} className="font-mono text-[10px] px-2 py-0.5 border rounded-sm" style={{ borderColor: "var(--line)", color: "var(--fg-3)" }}>
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </article>
-        ))}
       </div>
     </>
   );

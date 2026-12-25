@@ -5,36 +5,33 @@ import { articles, type Category } from "@/data/articles";
 
 export const metadata: Metadata = {
   title: "Writing",
-  description: "Articles on Digital Assets, DREX, AI, Quantum Computing, and technology leadership in financial services.",
+  description: "Published articles on DREX, digital assets and cross-border settlement.",
 };
 
 const categories: Category[] = ["Digital Assets", "DREX", "AI", "Quantum", "Leadership"];
 
 export default function Writing() {
-  const byCategory = categories.reduce<Record<string, typeof articles>>((acc, cat) => {
-    const filtered = articles.filter((a) => a.category === cat);
-    if (filtered.length) acc[cat] = filtered;
-    return acc;
-  }, {});
+  const groups = categories
+    .map((category) => ({ category, items: articles.filter((a) => a.category === category) }))
+    .filter(({ items }) => items.length);
 
   return (
     <>
       <PageHeader
-        tag="Writing"
-        title={<>Thinking in <em className="font-serif-italic font-normal">public</em>.</>}
-        subtitle="Articles on the technologies reshaping financial infrastructure. No hype — only ideas that hold up under operational scrutiny."
+        title="Articles on how digital money gets built"
+        subtitle="Published pieces on the technologies changing financial infrastructure, limited to ideas that hold up in operation."
       />
 
-      <div className="max-w-5xl mx-auto px-6 pb-24 space-y-16">
-        {Object.entries(byCategory).map(([cat, items], i) => (
-          <div key={cat}>
-            <div className="font-mono text-xs mb-6 pb-2 border-b" style={{ color: "var(--fg-3)", borderColor: "var(--line)" }}>
-              {String(i + 1).padStart(2, "0")} · {cat}
+      <div className="wrap space-y-16 pb-24 md:pb-32">
+        {groups.map(({ category, items }) => (
+          <section key={category}>
+            <h2 className="mb-6 text-2xl font-medium leading-8">{category}</h2>
+            <div className="border-t border-line">
+              {items.map((article) => (
+                <ArticleRow key={article.num} article={article} />
+              ))}
             </div>
-            {items.map((article) => (
-              <ArticleRow key={article.num} article={article} />
-            ))}
-          </div>
+          </section>
         ))}
       </div>
     </>

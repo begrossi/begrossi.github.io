@@ -4,32 +4,43 @@ export type Project = {
   challenge: string;
   solution: string;
   impact: string;
-  tags: string[];
+  source?: { label: string; href: string };
 };
 
 export const projects: Project[] = [
   {
-    title: "DREX Trade Finance",
-    category: "Digital Assets · CBDC",
-    challenge: "Brazilian exporters and importers faced multi-day settlement cycles and high costs in trade finance operations, relying on legacy correspondent banking rails.",
-    solution: "Designed and led the architecture of a tokenized trade finance platform built on DREX — Brazil's CBDC infrastructure. Implemented smart contract-based conditional settlement, replacing manual reconciliation with programmable money.",
-    impact: "Reduced settlement from T+2 to near real-time. Eliminated counterparty risk through atomic delivery-versus-payment. Positioned the institution as a DREX pilot reference implementation.",
-    tags: ["DREX", "Tokenization", "Smart Contracts", "Trade Finance"],
+    title: "DREX trade finance",
+    category: "Digital assets, CBDC",
+    challenge:
+      "In cross-border trade, the payment and the title to the goods move on separate systems, in different countries, with manual reconciliation between them.",
+    solution:
+      "A trade finance platform for phase 2 of Brazil's DREX pilot, led by Banco Inter with Chainlink, Microsoft and 7COMm. Smart contracts hold the funds and release them as the electronic bill of lading transfers.",
+    impact:
+      "The first cross-border, cross-chain trade experiment between the Central Bank of Brazil and the Hong Kong Monetary Authority, completed as a simulated trade in October 2025.",
+    source: {
+      label: "Read how it worked",
+      href: "https://blog.inter.co/banco-inter-chainlink-first-cross-border-cross-chain-trade-experiment-between-bcb-and-hkma",
+    },
   },
   {
-    title: "Tokenized Receivables Platform",
-    category: "Digital Assets · DeFi",
-    challenge: "SME receivables lacked liquidity and secondary market access. Traditional securitization was too slow and costly for smaller ticket sizes.",
-    solution: "Built a tokenized receivables platform that converts trade receivables into on-chain assets with embedded compliance logic. Integrated with an AMM designed for fixed-income instruments to enable secondary market liquidity.",
-    impact: "Enabled fractional ownership of receivables. Created new funding channels for SMEs. Generated yield-bearing on-chain assets accessible to institutional investors in a regulated framework.",
-    tags: ["Tokenization", "AMM", "DeFi", "Receivables"],
+    title: "Tokenized receivables platform",
+    category: "Digital assets, DREX pilot",
+    challenge:
+      "SME receivables lacked liquidity and secondary market access. Traditional securitization was too slow and costly for smaller ticket sizes.",
+    solution:
+      "Built a tokenized receivables platform, as part of the DREX pilot, that converts trade receivables into on-chain assets with embedded compliance logic. Integrated with an AMM designed for fixed-income instruments to enable secondary market liquidity.",
+    impact:
+      "Enabled fractional ownership of receivables. Created new funding channels for SMEs. Generated yield-bearing on-chain assets accessible to institutional investors in a regulated framework.",
   },
   {
-    title: "Quantum Readiness Program",
-    category: "Quantum · Security",
-    challenge: "The financial institution's cryptographic infrastructure — PKI, TLS, digital signatures — was entirely based on algorithms vulnerable to Harvest Now, Decrypt Later (HNDL) attacks from future quantum computers.",
-    solution: "Led a multi-year quantum readiness program: threat modeling, cryptographic inventory, prioritization of high-risk systems, and implementation of NIST-standardized post-quantum cryptographic algorithms in critical settlement and custody systems.",
-    impact: "Institution became one of the first in Latin America to deploy post-quantum cryptography in production financial systems. Program recognized by regulators as a reference model for sector-wide PQC migration.",
-    tags: ["Post-Quantum Cryptography", "Risk Management", "Security Architecture"],
+    title: "Post-quantum readiness",
+    category: "Quantum, security",
+    challenge:
+      "PKI, TLS and digital signatures rely on algorithms a large quantum computer could break. Data harvested today can be decrypted later.",
+    solution:
+      "Research into post-quantum algorithms for ledger-based CBDC infrastructure such as DREX, and a partnership with UFMG that funds quantum computing scholarships.",
+    impact:
+      "A comparative and feasibility analysis, published in 2024 as an IACR preprint by ten authors including me.",
+    source: { label: "Read the preprint", href: "https://eprint.iacr.org/2024/1206" },
   },
 ];
